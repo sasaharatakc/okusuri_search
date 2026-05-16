@@ -1,0 +1,31 @@
+{
+  "name": "personal-import-price-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:setup": "node scripts/setup-db.mjs",
+    "db:three-sites": "node scripts/three-site-db-sync.mjs",
+    "test": "node --test",
+    "firecrawl:smoke": "node scripts/firecrawl-smoke.mjs",
+    "firecrawl:map": "node scripts/firecrawl-map.mjs",
+    "firecrawl:crawl": "node scripts/firecrawl-crawl.mjs",
+    "prices:analyze-html": "node scripts/analyze-local-price-html.mjs",
+    "prices:daily": "node scripts/run-daily-price-job.mjs",
+    "notifications:process": "node scripts/process-notifications.mjs",
+    "preview": "node scripts/preview-server.mjs",
+    "preview:public": "node scripts/public-preview.mjs"
+  },
+  "dependencies": {
+    "localtunnel": "^2.0.2",
+    "next": "^16.2.6",
+    "nodemailer": "^8.0.7",
+    "pg": "^8.20.0",
+    "playwright": "^1.60.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  }
+}

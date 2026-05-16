@@ -1,0 +1,6 @@
+.seo-cache/
+node_modules/
+.next/
+.env.local
+var/
+snapshots/*.html

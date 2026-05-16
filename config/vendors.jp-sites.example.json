@@ -1,0 +1,295 @@
+{
+  "defaultCurrency": "JPY",
+  "runInterval": "daily",
+  "vendors": [
+    {
+      "id": "medicine-shop",
+      "vendorSlug": "medicine-shop",
+      "displayName": "お薬ショップ",
+      "enabled": true,
+      "engine": "playwright",
+      "currency": "JPY",
+      "baseUrl": "https://medicine.shop",
+      "thresholdPercent": 5,
+      "shippingRules": {
+        "mode": "threshold-free",
+        "threshold": 10000,
+        "flatAmount": 800
+      },
+      "scrapeOptions": {
+        "waitUntil": "domcontentloaded",
+        "waitFor": 2500,
+        "waitForSelector": "h1",
+        "timeout": 60000,
+        "delayMs": 2000,
+        "proxy": "auto",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "headers": {
+          "Accept-Language": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7"
+        }
+      },
+      "selectorConfigName": "medicine.shop-product-v1",
+      "selectorConfig": {
+        "productName": [
+          {
+            "selector": "h1"
+          }
+        ],
+        "stockStatus": [
+          {
+            "selector": "xpath=(//*[normalize-space(text())='在庫あり'])[1]"
+          },
+          {
+            "selector": "xpath=(//*[normalize-space(text())='在庫切れ'])[1]"
+          }
+        ],
+        "dispatchEta": [
+          {
+            "selector": "body",
+            "regex": "(通常[^\\n]{0,24}発送予定)"
+          }
+        ],
+        "productSummary": [
+          {
+            "selector": "xpath=//h2[contains(normalize-space(.), '商品詳細')]/following-sibling::*[position() <= 3]",
+            "multiple": true,
+            "joinWith": "\n"
+          }
+        ],
+        "packageOfferText": [
+          {
+            "selector": "xpath=//h3[contains(normalize-space(.), '数量別価格')]/following-sibling::*[position() <= 12]",
+            "multiple": true,
+            "joinWith": "\n"
+          }
+        ],
+        "pageText": [
+          {
+            "selector": "body"
+          }
+        ],
+        "primaryImageUrl": [
+          {
+            "selector": "script[type='application/ld+json']",
+            "html": true,
+            "regex": "\"image\"\\s*:\\s*\\[\\s*\"([^\"]+)\""
+          },
+          {
+            "selector": "img[alt]",
+            "attribute": "src"
+          }
+        ]
+      },
+      "products": [
+        {
+          "productId": "viagra-100mg-medicine-shop",
+          "productSlug": "sildenafil-100mg-4-tabs",
+          "productName": "バイアグラ 100mg 4錠比較",
+          "vendorSku": "PROD-146",
+          "url": "https://medicine.shop/productdetail/PROD-146",
+          "packageSize": "4錠",
+          "offerMeta": {
+            "badges": ["実URL", "100mg", "送料800円"],
+            "listedStrengthText": "100mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "4錠構成は本体価格に送料800円を加えた総額で比較します。"
+          }
+        },
+        {
+          "productId": "kamagra-100mg-medicine-shop",
+          "productSlug": "kamagra-gold-100mg-4-tabs",
+          "productName": "カマグラゴールド 100mg 4錠比較",
+          "vendorSku": "PROD-104",
+          "url": "https://medicine.shop/productdetail/PROD-104",
+          "packageSize": "4錠",
+          "offerMeta": {
+            "badges": ["実URL", "100mg", "送料800円"],
+            "listedStrengthText": "100mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "4錠構成は本体価格に送料800円を加えた総額で比較します。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "okusurinavi",
+      "vendorSlug": "okusurinavi",
+      "displayName": "お薬なび",
+      "enabled": true,
+      "engine": "local-html",
+      "currency": "JPY",
+      "thresholdPercent": 5,
+      "products": [
+        {
+          "productId": "viagra-okusurinavi",
+          "productSlug": "sildenafil-50mg-20-tabs",
+          "productName": "バイアグラ 50mg 4錠比較",
+          "vendorSku": "pid-1",
+          "url": "https://okusurinavi.shop/detail.php?pid=1#item_top",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/okusurinavi-pid-1-50mg.html",
+          "shippingRules": {
+            "mode": "threshold-free",
+            "threshold": 10000,
+            "flatAmount": 1000
+          },
+          "offerMeta": {
+            "badges": ["実URL", "50mg", "送料1,000円"],
+            "listedStrengthText": "50mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "4錠構成は送料1,000円を加えた総額で比較します。"
+          }
+        },
+        {
+          "productId": "viagra-100mg-okusurinavi",
+          "productSlug": "sildenafil-100mg-4-tabs",
+          "productName": "バイアグラ 100mg 4錠比較",
+          "vendorSku": "pid-1",
+          "url": "https://okusurinavi.shop/detail.php?pid=1#item_top",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/okusurinavi-pid-1-100mg.html",
+          "shippingRules": {
+            "mode": "threshold-free",
+            "threshold": 10000,
+            "flatAmount": 1000
+          },
+          "offerMeta": {
+            "badges": ["実URL", "100mg", "送料1,000円"],
+            "listedStrengthText": "100mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "4錠構成は送料1,000円を加えた総額で比較します。"
+          }
+        },
+        {
+          "productId": "kamagra-50mg-okusurinavi",
+          "productSlug": "kamagra-gold-50mg-4-tabs",
+          "productName": "カマグラゴールド 50mg 4錠比較",
+          "vendorSku": "pid-5",
+          "url": "https://okusurinavi.shop/detail.php?pid=5#item_top",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/okusurinavi-pid-5-50mg.html",
+          "shippingRules": {
+            "mode": "free"
+          },
+          "offerMeta": {
+            "badges": ["実URL", "50mg", "送料無料"],
+            "listedStrengthText": "50mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "送料無料商品のため、表示価格がそのまま総額です。"
+          }
+        },
+        {
+          "productId": "kamagra-100mg-okusurinavi",
+          "productSlug": "kamagra-gold-100mg-4-tabs",
+          "productName": "カマグラゴールド 100mg 4錠比較",
+          "vendorSku": "pid-5",
+          "url": "https://okusurinavi.shop/detail.php?pid=5#item_top",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/okusurinavi-pid-5-100mg.html",
+          "shippingRules": {
+            "mode": "free"
+          },
+          "offerMeta": {
+            "badges": ["実URL", "100mg", "送料無料"],
+            "listedStrengthText": "100mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "送料無料商品のため、表示価格がそのまま総額です。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osakadou",
+      "vendorSlug": "osakadou",
+      "displayName": "オオサカ堂",
+      "enabled": true,
+      "engine": "local-html",
+      "currency": "JPY",
+      "thresholdPercent": 5,
+      "products": [
+        {
+          "productId": "viagra-osakadou",
+          "productSlug": "sildenafil-50mg-20-tabs",
+          "productName": "バイアグラ 50mg 4錠比較",
+          "vendorSku": "010648_viagra50mg",
+          "url": "https://osakadou.cool/detail/010648_viagra50mg.html#OS03346",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/osakadou-010648-viagra50mg.html",
+          "shippingRules": {
+            "mode": "free"
+          },
+          "offerMeta": {
+            "badges": ["実URL", "50mg", "送料込み"],
+            "listedStrengthText": "50mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "最安の国際追跡郵便 1箱4錠構成を掲載しています。"
+          }
+        },
+        {
+          "productId": "viagra-100mg-osakadou",
+          "productSlug": "sildenafil-100mg-4-tabs",
+          "productName": "バイアグラ 100mg 4錠比較",
+          "vendorSku": "000061_viagra100mg",
+          "url": "https://osakadou.cool/detail/000061_viagra100mg.html#OS00004",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/osakadou-000061-viagra100mg.html",
+          "shippingRules": {
+            "mode": "free"
+          },
+          "offerMeta": {
+            "badges": ["実URL", "100mg", "送料込み"],
+            "listedStrengthText": "100mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "通常販売の国際追跡郵便 1箱4錠構成を掲載しています。"
+          }
+        },
+        {
+          "productId": "kamagra-50mg-osakadou",
+          "productSlug": "kamagra-gold-50mg-4-tabs",
+          "productName": "カマグラゴールド 50mg 4錠比較",
+          "vendorSku": "006758_kamagra_50mg",
+          "url": "https://osakadou.cool/detail/006758_kamagra.html#OS00050",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/osakadou-006758-kamagra-50mg.html",
+          "shippingRules": {
+            "mode": "free"
+          },
+          "offerMeta": {
+            "badges": ["実URL", "50mg", "送料込み"],
+            "listedStrengthText": "50mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "国際追跡郵便の1箱4錠構成を掲載しています。"
+          }
+        },
+        {
+          "productId": "kamagra-100mg-osakadou",
+          "productSlug": "kamagra-gold-100mg-4-tabs",
+          "productName": "カマグラゴールド 100mg 4錠比較",
+          "vendorSku": "006758_kamagra_100mg",
+          "url": "https://osakadou.cool/detail/006758_kamagra.html#OS00050",
+          "packageSize": "4錠",
+          "localHtmlPath": "snapshots/osakadou-006758-kamagra-100mg.html",
+          "shippingRules": {
+            "mode": "free"
+          },
+          "offerMeta": {
+            "badges": ["実URL", "100mg", "送料込み"],
+            "listedStrengthText": "100mg",
+            "listedPackageText": "4錠",
+            "comparisonStatus": "比較対象",
+            "comparisonNote": "国際追跡郵便の1箱4錠構成を掲載しています。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sora Flow | チームの仕事を前に進める業務プラットフォーム</title>
+    <meta
+      name="description"
+      content="Sora Flowは、タスク管理、情報共有、レポート自動化を1つにまとめたチーム向け業務プラットフォームです。"
+    />
+    <style>
+      :root {
+        --bg: #f7f1e7;
+        --paper: rgba(255, 251, 244, 0.82);
+        --ink: #1e1a16;
+        --muted: #655a52;
+        --line: rgba(30, 26, 22, 0.1);
+        --accent: #d96f32;
+        --accent-strong: #b84d1d;
+        --accent-soft: #f6d6bd;
+        --teal: #156f73;
+        --teal-soft: #d9efed;
+        --shadow: 0 24px 70px rgba(102, 78, 58, 0.14);
+        --radius: 28px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Hiragino Sans", "Yu Gothic", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(217, 111, 50, 0.18), transparent 32%),
+          radial-gradient(circle at 85% 12%, rgba(21, 111, 115, 0.16), transparent 24%),
+          linear-gradient(180deg, #fbf6ee 0%, var(--bg) 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(30, 26, 22, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(30, 26, 22, 0.03) 1px, transparent 1px);
+        background-size: 34px 34px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 92%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .shell {
+        width: min(1160px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 16px;
+        z-index: 30;
+        padding-top: 16px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 14px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        border-radius: 999px;
+        background: rgba(255, 251, 244, 0.72);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 14px 40px rgba(94, 76, 60, 0.08);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background:
+          linear-gradient(145deg, #e57d3f, #ffc692),
+          linear-gradient(145deg, #156f73, #6bc7cb);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .brand-mark::before,
+      .brand-mark::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+      }
+
+      .brand-mark::before {
+        inset: 9px 8px 18px 18px;
+        background: rgba(255, 251, 244, 0.92);
+      }
+
+      .brand-mark::after {
+        inset: 18px 18px 8px 8px;
+        border: 2px solid rgba(255, 251, 244, 0.92);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 14px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-ghost {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .button-primary {
+        color: #fff8f3;
+        background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+        box-shadow: 0 18px 34px rgba(217, 111, 50, 0.3);
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+        gap: 42px;
+        align-items: center;
+        padding: 72px 0 48px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.74);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        color: var(--teal);
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .hero h1 {
+        margin: 18px 0 16px;
+        font-size: clamp(2.8rem, 5vw, 5.5rem);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+      }
+
+      .hero h1 span {
+        color: var(--accent-strong);
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .metric {
+        min-width: 158px;
+        padding: 16px 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.58);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.7rem;
+        line-height: 1;
+      }
+
+      .metric span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .showcase {
+        position: relative;
+      }
+
+      .panel {
+        padding: 28px;
+        border-radius: 34px;
+        background: linear-gradient(180deg, rgba(255, 251, 244, 0.94), rgba(252, 244, 234, 0.82));
+        border: 1px solid rgba(255, 255, 255, 0.74);
+        box-shadow: var(--shadow);
+      }
+
+      .showcase::before,
+      .showcase::after {
+        content: "";
+        position: absolute;
+        border-radius: 28px;
+        z-index: -1;
+      }
+
+      .showcase::before {
+        inset: auto -14px -22px 44px;
+        background: linear-gradient(160deg, rgba(21, 111, 115, 0.2), rgba(217, 111, 50, 0.16));
+      }
+
+      .showcase::after {
+        inset: -26px 38px auto auto;
+        width: 140px;
+        height: 140px;
+        background: rgba(255, 214, 189, 0.74);
+        filter: blur(10px);
+      }
+
+      .panel-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 18px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(30, 26, 22, 0.16);
+      }
+
+      .status {
+        padding: 9px 12px;
+        border-radius: 999px;
+        background: var(--teal-soft);
+        color: var(--teal);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .panel-hero {
+        display: grid;
+        gap: 16px;
+      }
+
+      .card {
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .card-focus {
+        padding: 20px;
+        background:
+          linear-gradient(135deg, rgba(217, 111, 50, 0.1), rgba(21, 111, 115, 0.1)),
+          rgba(255, 255, 255, 0.76);
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .mini-card {
+        padding: 18px;
+      }
+
+      .mini-card strong,
+      .card-focus strong {
+        display: block;
+        font-size: 1.08rem;
+        margin-bottom: 8px;
+      }
+
+      .mini-card span,
+      .card-focus span {
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.65;
+      }
+
+      section {
+        padding: 44px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 24px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3vw, 3.2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .section-head p {
+        margin: 0;
+        max-width: 560px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .logo-row,
+      .feature-grid,
+      .plan-grid,
+      .story-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .logo-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .logo-pill {
+        padding: 18px;
+        border-radius: 22px;
+        text-align: center;
+        letter-spacing: 0.08em;
+        font-weight: 700;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.52);
+        border: 1px solid rgba(255, 255, 255, 0.62);
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .feature {
+        padding: 28px;
+        border-radius: 28px;
+        background: var(--paper);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 16px 44px rgba(96, 72, 51, 0.08);
+      }
+
+      .feature-icon {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        margin-bottom: 20px;
+        color: var(--accent-strong);
+        background: linear-gradient(145deg, rgba(246, 214, 189, 0.95), rgba(255, 255, 255, 0.75));
+      }
+
+      .feature h3,
+      .story h3,
+      .plan h3 {
+        margin: 0 0 10px;
+        font-size: 1.3rem;
+      }
+
+      .feature p,
+      .story p,
+      .plan p,
+      .plan li {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .story-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+      }
+
+      .story {
+        padding: 34px;
+        border-radius: 32px;
+        background: linear-gradient(180deg, rgba(255, 251, 244, 0.92), rgba(255, 251, 244, 0.76));
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .steps {
+        margin-top: 24px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 16px;
+        align-items: start;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.66);
+        border: 1px solid var(--line);
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--teal-soft);
+        color: var(--teal);
+        font-weight: 800;
+      }
+
+      .plan-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .plan {
+        padding: 30px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(255, 255, 255, 0.74);
+      }
+
+      .plan-highlight {
+        background: linear-gradient(180deg, rgba(21, 111, 115, 0.94), rgba(13, 92, 95, 0.94));
+        color: #eefaf9;
+        box-shadow: 0 18px 46px rgba(21, 111, 115, 0.22);
+      }
+
+      .plan-highlight p,
+      .plan-highlight li,
+      .plan-highlight .price-note {
+        color: rgba(238, 250, 249, 0.8);
+      }
+
+      .price {
+        margin: 18px 0 10px;
+        font-size: 3rem;
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      .price span {
+        font-size: 1rem;
+      }
+
+      .price-note {
+        font-size: 0.94rem;
+      }
+
+      .plan ul {
+        padding: 0;
+        margin: 22px 0 28px;
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+
+      .cta {
+        margin: 46px 0 72px;
+      }
+
+      .cta-box {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 28px;
+        align-items: center;
+        padding: 34px;
+        border-radius: 34px;
+        background:
+          radial-gradient(circle at 10% 20%, rgba(255, 198, 146, 0.32), transparent 32%),
+          linear-gradient(135deg, rgba(255, 251, 244, 0.94), rgba(244, 237, 225, 0.92));
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow: var(--shadow);
+      }
+
+      .cta h2 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 3vw, 3rem);
+        letter-spacing: -0.04em;
+      }
+
+      .cta p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 680px;
+      }
+
+      footer {
+        padding: 0 0 42px;
+        color: var(--muted);
+      }
+
+      .footer-bar {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise 700ms ease forwards;
+      }
+
+      .reveal-delay-1 {
+        animation-delay: 120ms;
+      }
+
+      .reveal-delay-2 {
+        animation-delay: 220ms;
+      }
+
+      .reveal-delay-3 {
+        animation-delay: 320ms;
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 980px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero,
+        .story-grid,
+        .cta-box {
+          grid-template-columns: 1fr;
+        }
+
+        .logo-row,
+        .feature-grid,
+        .plan-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          width: min(100% - 24px, 1160px);
+        }
+
+        .topbar {
+          top: 10px;
+        }
+
+        .nav {
+          padding: 12px 14px;
+          border-radius: 24px;
+        }
+
+        .nav-actions .button-ghost {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 44px;
+          gap: 26px;
+        }
+
+        .panel,
+        .story,
+        .feature,
+        .plan,
+        .cta-box {
+          padding: 22px;
+          border-radius: 24px;
+        }
+
+        .hero h1 {
+          font-size: clamp(2.4rem, 13vw, 4rem);
+        }
+
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .logo-row,
+        .feature-grid,
+        .plan-grid,
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-meta {
+          gap: 12px;
+        }
+
+        .metric {
+          width: 100%;
+        }
+
+        .cta {
+          margin-bottom: 52px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="shell">
+        <header class="nav">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Sora Flow</span>
+          </a>
+          <nav class="nav-links" aria-label="主要メニュー">
+            <a href="#features">特徴</a>
+            <a href="#workflow">導入ステップ</a>
+            <a href="#pricing">料金</a>
+            <a href="#contact">お問い合わせ</a>
+          </nav>
+          <div class="nav-actions">
+            <a class="button button-ghost" href="#pricing">料金を見る</a>
+            <a class="button button-primary" href="#contact">無料デモを予約</a>
+          </div>
+        </header>
+      </div>
+    </div>
+
+    <main id="top">
+      <div class="shell">
+        <section class="hero">
+          <div>
+            <div class="eyebrow reveal">チームの前進を、もっとなめらかに。</div>
+            <h1 class="reveal reveal-delay-1">
+              情報がつながると、
+              <span>仕事は速くなる。</span>
+            </h1>
+            <p class="reveal reveal-delay-2">
+              Sora Flowは、タスク管理、社内ナレッジ、レポート自動化をひとつにまとめた業務プラットフォームです。
+              チームのやり取りを整理し、次にやるべきことが自然に見える状態をつくります。
+            </p>
+            <div class="hero-actions reveal reveal-delay-3">
+              <a class="button button-primary" href="#contact">14日間無料で試す</a>
+              <a class="button button-ghost" href="#workflow">使い方を見る</a>
+            </div>
+            <div class="hero-meta reveal reveal-delay-3">
+              <div class="metric">
+                <strong>42%</strong>
+                <span>レポート作成時間を削減</span>
+              </div>
+              <div class="metric">
+                <strong>3.8x</strong>
+                <span>意思決定までのスピード向上</span>
+              </div>
+              <div class="metric">
+                <strong>98%</strong>
+                <span>継続利用率</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase reveal reveal-delay-2">
+            <div class="panel">
+              <div class="panel-top">
+                <div class="dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="status">本日の進捗 87%</div>
+              </div>
+              <div class="panel-hero">
+                <div class="card card-focus">
+                  <strong>チーム全体の流れを1画面で確認</strong>
+                  <span>案件、担当者、期限、進捗が自然につながり、追いかける作業そのものが減っていきます。</span>
+                </div>
+                <div class="card-grid">
+                  <div class="card mini-card">
+                    <strong>自動レポート</strong>
+                    <span>会議前に必要な数字を自動で集約。転記の手間を減らします。</span>
+                  </div>
+                  <div class="card mini-card">
+                    <strong>ナレッジ共有</strong>
+                    <span>議事録やFAQを蓄積し、新しいメンバーもすぐに追いつけます。</span>
+                  </div>
+                  <div class="card mini-card">
+                    <strong>承認フロー</strong>
+                    <span>確認待ちを見える化し、意思決定の停滞を防ぎます。</span>
+                  </div>
+                  <div class="card mini-card">
+                    <strong>通知最適化</strong>
+                    <span>本当に必要な更新だけ届くので、集中を邪魔しません。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="導入企業">
+          <div class="logo-row">
+            <div class="logo-pill">ALTO</div>
+            <div class="logo-pill">NOVA WORKS</div>
+            <div class="logo-pill">BLOSSOM</div>
+            <div class="logo-pill">KITE LAB</div>
+            <div class="logo-pill">MIRAI CO.</div>
+          </div>
+        </section>
+
+        <section id="features">
+          <div class="section-head">
+            <h2>現場の混乱を、前向きな流れに変える3つの機能</h2>
+            <p>
+              チャットや表計算に散らばりがちな情報を整理し、判断と実行に集中できるワークフローをつくります。
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">01</div>
+              <h3>見えるタスク設計</h3>
+              <p>
+                プロジェクト、担当、優先度、期日をまとめて管理。状況確認のための確認が減り、次の一手が明確になります。
+              </p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">02</div>
+              <h3>必要な情報だけ集まるナレッジ</h3>
+              <p>
+                仕様、議事録、FAQ、引き継ぎメモを一か所に集約。検索しやすく、あとから読んでも理解しやすい構成です。
+              </p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon" aria-hidden="true">03</div>
+              <h3>レポートと通知の自動化</h3>
+              <p>
+                週次サマリーや重要なアラートを自動配信。手作業の定例業務を減らし、見落としも防ぎます。
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="workflow">
+          <div class="story-grid">
+            <article class="story">
+              <div class="section-head">
+                <h2>最短3ステップで導入</h2>
+                <p>大きな運用変更を前提にせず、今の業務フローに合わせて無理なく始められます。</p>
+              </div>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-number">1</div>
+                  <div>
+                    <h3>現状を整理</h3>
+                    <p>今使っている情報管理の流れを確認し、どこで止まりやすいかを可視化します。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-number">2</div>
+                  <div>
+                    <h3>必要な項目だけ設定</h3>
+                    <p>チームに合ったプロジェクト、通知、承認ルールだけを整えて、最小構成で立ち上げます。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-number">3</div>
+                  <div>
+                    <h3>成果の見える運用へ</h3>
+                    <p>ダッシュボードと定例レポートを使い、改善ポイントをチーム全員で共有します。</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="story">
+              <div class="eyebrow">活用シーン</div>
+              <h2>こんなチームに選ばれています</h2>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-number">A</div>
+                  <div>
+                    <h3>営業チーム</h3>
+                    <p>案件進捗、商談メモ、次回アクションを一元化し、引き継ぎロスを減らします。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-number">B</div>
+                  <div>
+                    <h3>制作・開発チーム</h3>
+                    <p>依頼、レビュー、公開までの流れを整理し、ボトルネックを把握しやすくします。</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-number">C</div>
+                  <div>
+                    <h3>バックオフィス</h3>
+                    <p>申請や承認の流れを見える化し、問い合わせ対応や定例報告を効率化します。</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="pricing">
+          <div class="section-head">
+            <h2>チームの規模に合わせて選べる料金プラン</h2>
+            <p>
+              まずは小さく始めて、必要に応じて機能を広げられます。すべてのプランで初期設定サポートを利用できます。
+            </p>
+          </div>
+          <div class="plan-grid">
+            <article class="plan">
+              <h3>Starter</h3>
+              <div class="price">¥9,800<span> / 月</span></div>
+              <p class="price-note">5名までの小規模チーム向け</p>
+              <ul>
+                <li>基本タスク管理</li>
+                <li>共有ドキュメント</li>
+                <li>週次レポート自動配信</li>
+              </ul>
+              <a class="button button-ghost" href="#contact">相談する</a>
+            </article>
+            <article class="plan plan-highlight">
+              <h3>Growth</h3>
+              <div class="price">¥29,800<span> / 月</span></div>
+              <p class="price-note">成長中のチームにおすすめ</p>
+              <ul>
+                <li>部門別ダッシュボード</li>
+                <li>承認フローのカスタマイズ</li>
+                <li>外部ツール連携</li>
+              </ul>
+              <a class="button button-primary" href="#contact">人気プランを試す</a>
+            </article>
+            <article class="plan">
+              <h3>Enterprise</h3>
+              <div class="price">お問い合わせ</div>
+              <p class="price-note">複数部署・高度な権限管理に対応</p>
+              <ul>
+                <li>SSO / 権限設計</li>
+                <li>専用オンボーディング</li>
+                <li>運用改善コンサルティング</li>
+              </ul>
+              <a class="button button-ghost" href="#contact">詳細を聞く</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="cta" id="contact">
+          <div class="cta-box">
+            <div>
+              <div class="eyebrow">無料デモ受付中</div>
+              <h2>チームの仕事の流れを、次の1週間で変えませんか。</h2>
+              <p>
+                オンラインデモでは、現在の運用課題に合わせて最適な設定例をご案内します。
+                導入前の相談だけでも歓迎です。
+              </p>
+            </div>
+            <div class="nav-actions">
+              <a class="button button-primary" href="mailto:hello@soraflow.example">メールで相談</a>
+              <a class="button button-ghost" href="tel:03-1234-5678">電話で相談</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="shell footer-bar">
+        <span>© 2026 Sora Flow. All rights reserved.</span>
+        <span>hello@soraflow.example | 03-1234-5678</span>
+      </div>
+    </footer>
+  </body>
+</html>

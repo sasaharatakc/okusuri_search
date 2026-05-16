@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+print_help() {
+  cat <<'EOF'
+Usage:
+  ./bin/price-monitor <command> [args]
+
+Commands:
+  help
+      Show this help text
+
+  db-up
+      Start PostgreSQL with docker compose
+
+  db-down
+      Stop PostgreSQL
+
+  db-seed
+      Load schema and seed data
+
+  db-three-sites
+      Seed the DB and then sync the current three-site pricing config
+
+  setup
+      Start PostgreSQL and seed the database
+
+  dev
+      Start the Next.js dev server
+
+  preview
+      Start the preview server
+
+  test
+      Run the test suite
+
+  prices-daily
+      Run the daily pricing job
+
+  analyze-html <file> [base_package_size]
+      Analyze local HTML/text and compute best per-unit package
+
+Examples:
+  ./bin/price-monitor setup
+  ./bin/price-monitor dev
+  ./bin/price-monitor test
+  ./bin/price-monitor analyze-html snapshots/vendor-page.html 20錠
+EOF
+}
+
+run_in_root() {
+  (
+    cd "$ROOT_DIR"
+    "$@"
+  )
+}
+
+command_name="${1:-help}"
+
+case "$command_name" in
+  help|-h|--help)
+    print_help
+    ;;
+
+  db-up)
+    run_in_root docker compose up -d
+    ;;
+
+  db-down)
+    run_in_root docker compose down
+    ;;
+
+  db-seed)
+    run_in_root npm run db:setup
+    ;;
+
+  db-three-sites)
+    run_in_root npm run db:three-sites
+    ;;
+
+  setup)
+    run_in_root docker compose up -d
+    run_in_root npm run db:setup
+    ;;
+
+  dev)
+    run_in_root npm run dev
+    ;;
+
+  preview)
+    run_in_root npm run preview
+    ;;
+
+  test)
+    run_in_root npm test
+    ;;
+
+  prices-daily)
+    run_in_root npm run prices:daily
+    ;;
+
+  analyze-html)
+    file_path="${2:-}"
+    base_package_size="${3:-}"
+
+    if [[ -z "$file_path" ]]; then
+      echo "Error: analyze-html requires a file path." >&2
+      echo "Example: ./bin/price-monitor analyze-html snapshots/vendor-page.html 20錠" >&2
+      exit 1
+    fi
+
+    if [[ -n "$base_package_size" ]]; then
+      run_in_root npm run prices:analyze-html -- "$file_path" "--base-package-size=$base_package_size"
+    else
+      run_in_root npm run prices:analyze-html -- "$file_path"
+    fi
+    ;;
+
+  *)
+    echo "Unknown command: $command_name" >&2
+    echo >&2
+    print_help >&2
+    exit 1
+    ;;
+esac

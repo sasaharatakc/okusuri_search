@@ -1,0 +1,90 @@
+{
+  "defaultCurrency": "JPY",
+  "runInterval": "daily",
+  "vendors": [
+    {
+      "id": "medicine-shop",
+      "vendorSlug": "medicine-shop",
+      "displayName": "Medicine.Shop",
+      "enabled": true,
+      "engine": "playwright",
+      "country": "SG",
+      "baseUrl": "https://medicine.shop",
+      "thresholdPercent": 5,
+      "scrapeOptions": {
+        "waitUntil": "domcontentloaded",
+        "waitFor": 2500,
+        "waitForSelector": "h1",
+        "timeout": 60000,
+        "delayMs": 2000,
+        "proxy": "auto",
+        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "headers": {
+          "Accept-Language": "ja-JP,ja;q=0.9,en-US;q=0.8,en;q=0.7"
+        }
+      },
+      "selectorConfigName": "medicine.shop-product-v1",
+      "selectorConfig": {
+        "productName": [
+          {
+            "selector": "h1"
+          }
+        ],
+        "stockStatus": [
+          {
+            "selector": "xpath=(//*[normalize-space(text())='在庫あり'])[1]"
+          },
+          {
+            "selector": "xpath=(//*[normalize-space(text())='在庫切れ'])[1]"
+          }
+        ],
+        "dispatchEta": [
+          {
+            "selector": "body",
+            "regex": "(通常[^\\n]{0,24}発送予定)"
+          }
+        ],
+        "productSummary": [
+          {
+            "selector": "xpath=//h2[contains(normalize-space(.), '商品詳細')]/following-sibling::*[position() <= 3]",
+            "multiple": true,
+            "joinWith": "\n"
+          }
+        ],
+        "packageOfferText": [
+          {
+            "selector": "xpath=//h3[contains(normalize-space(.), '数量別価格')]/following-sibling::*[position() <= 12]",
+            "multiple": true,
+            "joinWith": "\n"
+          }
+        ],
+        "pageText": [
+          {
+            "selector": "body"
+          }
+        ],
+        "primaryImageUrl": [
+          {
+            "selector": "script[type='application/ld+json']",
+            "html": true,
+            "regex": "\"image\"\\s*:\\s*\\[\\s*\"([^\"]+)\""
+          },
+          {
+            "selector": "img[alt]",
+            "attribute": "src"
+          }
+        ]
+      },
+      "products": [
+        {
+          "productId": "rizact-10mg",
+          "productSlug": "rizact-10mg",
+          "productName": "リザクト 10 MG",
+          "vendorSku": "PROD-153",
+          "url": "https://medicine.shop/productdetail/PROD-153",
+          "packageSize": "4錠"
+        }
+      ]
+    }
+  ]
+}
