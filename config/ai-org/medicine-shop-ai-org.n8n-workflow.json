@@ -17,7 +17,10 @@
         "rule": {
           "interval": [
             {
-              "triggerAtHour": 6
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 6,
+              "triggerAtMinute": 0
             }
           ]
         }
@@ -33,7 +36,12 @@
     },
     {
       "parameters": {
-        "model": "claude-opus-4-8",
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-opus-4-8",
+          "cachedResultName": "Claude Opus 4.8"
+        },
         "options": {
           "temperature": 0.3,
           "maxTokensToSample": 4096
@@ -86,6 +94,7 @@
     },
     {
       "parameters": {
+        "promptType": "define",
         "text": "={{ $fromAI('instruction', 'このManagerへ委譲する具体的な指示', 'string') }}",
         "toolDescription": "SEO Manager AI。配下Specialist: Keyword Research Specialist, Search Intent Specialist, Competitor SEO Specialist, Technical SEO Specialist, On-Page SEO Specialist, Content SEO Specialist, Internal Link Specialist, Structured Data Specialist, Link Building Specialist, AEO・AI Search Specialist。担当領域の調査・分析・統合をこのツールへ委譲する。",
         "options": {
@@ -103,6 +112,7 @@
     },
     {
       "parameters": {
+        "promptType": "define",
         "text": "={{ $fromAI('instruction', 'このManagerへ委譲する具体的な指示', 'string') }}",
         "toolDescription": "SEM Manager AI。配下Specialist: Paid Keyword Specialist, Search Terms Specialist, Negative Keyword Specialist, Ad Copy Specialist, Bid・Budget Specialist, Landing Page Specialist, Conversion Tracking Specialist, Remarketing Specialist。担当領域の調査・分析・統合をこのツールへ委譲する。",
         "options": {
@@ -120,6 +130,7 @@
     },
     {
       "parameters": {
+        "promptType": "define",
         "text": "={{ $fromAI('instruction', 'このManagerへ委譲する具体的な指示', 'string') }}",
         "toolDescription": "SNS Manager AI。配下Specialist: Trend Research Specialist, Competitor Social Specialist, Instagram Specialist, X Specialist, TikTok Specialist, YouTube Specialist, LINE Specialist, Community Specialist, Social Listening Specialist, Comment Response Specialist。担当領域の調査・分析・統合をこのツールへ委譲する。",
         "options": {
@@ -137,6 +148,7 @@
     },
     {
       "parameters": {
+        "promptType": "define",
         "text": "={{ $fromAI('instruction', 'このManagerへ委譲する具体的な指示', 'string') }}",
         "toolDescription": "Citation・PR Manager AI。配下Specialist: Brand Mention Specialist, Citation Specialist, Directory Specialist, Digital PR Specialist, Media Outreach Specialist, Review Specialist, Knowledge Graph Specialist, AI Citation Monitoring Specialist。担当領域の調査・分析・統合をこのツールへ委譲する。",
         "options": {
@@ -154,6 +166,7 @@
     },
     {
       "parameters": {
+        "promptType": "define",
         "text": "={{ $fromAI('instruction', 'このManagerへ委譲する具体的な指示', 'string') }}",
         "toolDescription": "Compliance Manager AI。配下Specialist: YMYL Quality Specialist, 薬機法 Specialist, FDA Compliance Specialist, Medical Claim Specialist, Evidence Verification Specialist, Review・UGC Compliance Specialist, Image・Banner Compliance Specialist, Final Publication Gate Specialist。担当領域の調査・分析・統合をこのツールへ委譲する。",
         "options": {
@@ -171,6 +184,7 @@
     },
     {
       "parameters": {
+        "promptType": "define",
         "text": "={{ $fromAI('instruction', 'このManagerへ委譲する具体的な指示', 'string') }}",
         "toolDescription": "Analytics Manager AI。配下Specialist: GA4 Analytics Specialist, Search Console Analytics Specialist, Advertising Analytics Specialist, Social Analytics Specialist, Attribution Specialist, Revenue・CV Specialist, Anomaly Detection Specialist。担当領域の調査・分析・統合をこのツールへ委譲する。",
         "options": {
@@ -188,6 +202,7 @@
     },
     {
       "parameters": {
+        "promptType": "define",
         "text": "={{ $fromAI('instruction', 'このManagerへ委譲する具体的な指示', 'string') }}",
         "toolDescription": "Reporting Manager AI。配下Specialist: Daily Report Specialist, Weekly Report Specialist, Monthly Executive Report Specialist, KPI Scorecard Specialist, Progress Tracking Specialist, Evidence・Audit Report Specialist, Executive Summary Specialist。担当領域の調査・分析・統合をこのツールへ委譲する。",
         "options": {
